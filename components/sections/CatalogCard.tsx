@@ -1,12 +1,10 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import { ZoomButton } from "@/components/ui/ZoomButton";
 
 type Props = {
   name: string;
   desc: string;
   image?: string;
-  gallery?: string[];
   /** "contain" shows the whole photo; "cover" fills the image area */
   imageFit?: "contain" | "cover";
   detailsLabel: string;
@@ -22,7 +20,6 @@ export function CatalogCard({
   name,
   desc,
   image,
-  gallery = [],
   imageFit = "contain",
   detailsLabel,
   photoPendingLabel,
@@ -33,20 +30,18 @@ export function CatalogCard({
       {/* Image — 1/3 */}
       <div className="relative w-1/3 shrink-0 bg-cream">
         {image ? (
-          <ZoomButton images={[image, ...gallery]} alt={name} className="absolute inset-0">
-            <Image
-              src={image}
-              alt={name}
-              fill
-              // "cover" crops wide photos, so it needs a wider source than the slot
-              sizes={
-                imageFit === "cover"
-                  ? "(max-width: 768px) 66vw, 400px"
-                  : "(max-width: 768px) 33vw, 200px"
-              }
-              className={imageFit === "cover" ? "object-cover" : "object-contain p-3"}
-            />
-          </ZoomButton>
+          <Image
+            src={image}
+            alt={name}
+            fill
+            // "cover" crops wide photos, so it needs a wider source than the slot
+            sizes={
+              imageFit === "cover"
+                ? "(max-width: 768px) 66vw, 400px"
+                : "(max-width: 768px) 33vw, 200px"
+            }
+            className={imageFit === "cover" ? "object-cover" : "object-contain p-3"}
+          />
         ) : (
           <div className="flex h-full min-h-[140px] items-center justify-center bg-taupe p-3 text-center text-xs text-earth">
             {photoPendingLabel}

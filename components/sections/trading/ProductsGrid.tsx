@@ -35,7 +35,6 @@ export function TradingProductsGrid() {
               key={product.slug}
               {...getTranslations(product)}
               image={product.image}
-              gallery={product.gallery}
               imageFit="cover"
               detailsLabel={tCommon("moreDetails")}
               photoPendingLabel={tCommon("photoPending")}
@@ -69,6 +68,7 @@ export function TradingProductsGrid() {
         emailLabel={tCommon("contactEmail")}
         photoPendingLabel={tCommon("photoPending")}
         emailHref="/contact"
+        zoomable
         onClose={() => setSelected(null)}
       />
     </section>

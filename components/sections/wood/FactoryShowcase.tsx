@@ -1,9 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Check } from "lucide-react";
-import { ZoomButton } from "@/components/ui/ZoomButton";
 import { imageOverlay } from "@/lib/design-tokens";
-
-const factoryImage = "/images/factory.webp";
 
 /**
  * Dark forest/charcoal section showcasing the Alexandria factory.
@@ -32,16 +29,17 @@ export function FactoryShowcase() {
             ))}
           </ul>
         </div>
-        <ZoomButton
-          images={[factoryImage]}
-          alt="Alexandria Factory"
-          className="h-[380px] w-full overflow-hidden rounded-card md:h-[420px]"
+        <div
+          className="h-[380px] overflow-hidden rounded-card md:h-[420px]"
           style={{
             backgroundImage:
-              `${imageOverlay}, url('${factoryImage}')`,
+              imageOverlay + ", " +
+              "url('/images/factory.webp')",
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
+          role="img"
+          aria-label="Alexandria Factory"
         />
       </div>
     </section>

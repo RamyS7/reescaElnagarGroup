@@ -36,7 +36,6 @@ export function WoodProductsGrid() {
                 name={tr.name}
                 desc={tr.desc}
                 image={product.image}
-                gallery={product.gallery}
                 detailsLabel={tCommon("moreDetails")}
                 photoPendingLabel={tCommon("photoPending")}
                 onDetails={() => setSelected(product)}

@@ -10,11 +10,17 @@ import { cn } from "@/lib/utils";
 const arrowButton =
   "absolute top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-charcoal/80 text-white transition hover:bg-charcoal";
 
+type Props = {
+  images: string[];
+  alt: string;
+  zoomable?: boolean;
+};
+
 /**
- * Large photo with a scrollable thumbnail strip. Clicking any photo opens it
- * full screen; the arrows and the strip only appear with 2+ photos.
+ * Large photo with a scrollable thumbnail strip. With `zoomable`, clicking
+ * any photo opens it full screen. The arrows and the strip only appear with 2+ photos.
  */
-export function ProductGallery({ images, alt }: { images: string[]; alt: string }) {
+export function ProductGallery({ images, alt, zoomable = false }: Props) {
   const t = useTranslations("common");
   const [index, setIndex] = useState(0);
   const [zoomed, setZoomed] = useState(false);
@@ -36,25 +42,27 @@ export function ProductGallery({ images, alt }: { images: string[]; alt: string 
   return (
     <div className="shrink-0">
       <div className="relative h-60 bg-cream md:h-80">
-        <button
-          type="button"
-          onClick={() => setZoomed(true)}
-          aria-label={`${t("enlargeImage")}: ${alt}`}
-          className="absolute inset-0 cursor-zoom-in"
-        >
-          <Image
-            key={images[index]}
-            src={images[index]}
-            alt={alt}
-            fill
-            sizes="(max-width: 768px) 100vw, 672px"
-            className="object-contain p-4"
-          />
-          <span className="absolute bottom-3 start-3 inline-flex items-center gap-1.5 rounded-lg bg-charcoal/80 px-2.5 py-1 text-xs text-white">
-            <ZoomIn className="h-3.5 w-3.5" aria-hidden="true" />
-            {t("clickToEnlarge")}
-          </span>
-        </button>
+        <Image
+          key={images[index]}
+          src={images[index]}
+          alt={alt}
+          fill
+          sizes="(max-width: 768px) 100vw, 672px"
+          className="object-contain p-4"
+        />
+        {zoomable && (
+          <button
+            type="button"
+            onClick={() => setZoomed(true)}
+            aria-label={`${t("enlargeImage")}: ${alt}`}
+            className="absolute inset-0 cursor-zoom-in"
+          >
+            <span className="absolute bottom-3 start-3 inline-flex items-center gap-1.5 rounded-lg bg-charcoal/80 px-2.5 py-1 text-xs text-white">
+              <ZoomIn className="h-3.5 w-3.5" aria-hidden="true" />
+              {t("clickToEnlarge")}
+            </span>
+          </button>
+        )}
         {many && (
           <>
             <button
@@ -86,12 +94,13 @@ export function ProductGallery({ images, alt }: { images: string[]; alt: string 
                 type="button"
                 onClick={() => {
                   setIndex(i);
-                  setZoomed(true);
+                  if (zoomable) setZoomed(true);
                 }}
-                aria-label={`${t("enlargeImage")} ${i + 1}`}
+                aria-label={`${t(zoomable ? "enlargeImage" : "showImage")} ${i + 1}`}
                 aria-current={i === index}
                 className={cn(
-                  "relative h-16 w-20 shrink-0 cursor-zoom-in overflow-hidden rounded-lg border-2 transition",
+                  "relative h-16 w-20 shrink-0 overflow-hidden rounded-lg border-2 transition",
+                  zoomable && "cursor-zoom-in",
                   i === index ? "border-gold" : "border-taupe hover:border-gold",
                 )}
               >

@@ -1,7 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { ArrowRight } from "lucide-react";
-import { ZoomButton } from "@/components/ui/ZoomButton";
 import { imageOverlay } from "@/lib/design-tokens";
 
 /**
@@ -26,11 +25,6 @@ export function AboutPreview() {
             backgroundPosition: "center",
           }}
         >
-          <ZoomButton
-            images={["/images/about-plywood.jpg"]}
-            alt={t("overlayPlace")}
-            className="absolute inset-0 h-full w-full"
-          />
           <div className="absolute bottom-6 start-6 rounded-card bg-white px-6 py-5 shadow-card">
             <div className="text-xs font-semibold tracking-[1.5px] text-earth">
               {t("overlayEyebrow")}

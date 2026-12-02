@@ -17,6 +17,8 @@ type Props = {
   photoPendingLabel: string;
   /** page the email button opens; omitted = scroll to the #inquiry form */
   emailHref?: string;
+  /** lets the photos open full screen */
+  zoomable?: boolean;
   onClose: () => void;
 };
 
@@ -27,6 +29,7 @@ export function ProductModal({
   emailLabel,
   photoPendingLabel,
   emailHref,
+  zoomable,
   onClose,
 }: Props) {
   const overlayRef = useRef<HTMLDivElement>(null);
@@ -143,6 +146,7 @@ export function ProductModal({
             <ProductGallery
               images={[product.image, ...(product.gallery ?? [])]}
               alt={translations.name}
+              zoomable={zoomable}
             />
           ) : (
             <div className="flex h-60 items-center justify-center bg-taupe p-4 text-center text-sm text-earth">
