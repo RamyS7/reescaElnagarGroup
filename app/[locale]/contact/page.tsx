@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { Phone, Mail, Globe } from "lucide-react";
+import { Phone, Mail } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { TeamCard } from "@/components/sections/TeamCard";
@@ -115,31 +115,30 @@ export default function ContactPage() {
 
           {/* Emails & website block */}
           <div className="mx-auto mt-10 max-w-3xl rounded-card bg-charcoal p-6 text-white">
-            <ul className="grid grid-cols-1 gap-3 text-sm md:grid-cols-2">
-              {[company.emails.management, company.emails.sales, company.emails.info].map(
-                (email) => (
-                  <li key={email} className="flex items-center gap-2.5">
-                    <Mail className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
-                    <a href={`mailto:${email}`} className="break-all text-white/90 hover:text-gold">
-                      {email}
+            <div className="grid grid-cols-1 gap-3 text-sm md:grid-cols-2">
+              <ul className="space-y-3">
+                {[company.emails.management, company.emails.sales, company.emails.info].map(
+                  (email) => (
+                    <li key={email} className="flex items-center gap-2.5">
+                      <Mail className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+                      <a href={`mailto:${email}`} className="break-all text-white/90 hover:text-gold">
+                        {email}
+                      </a>
+                    </li>
+                  ),
+                )}
+              </ul>
+              <ul className="space-y-3">
+                {[company.team.mahmoud, company.team.farid].map((member) => (
+                  <li key={member.phone} className="flex items-center gap-2.5">
+                    <Phone className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+                    <a href={`tel:${member.phone}`} className="text-white/90 hover:text-gold">
+                      {member.phoneDisplay}
                     </a>
                   </li>
-                ),
-              )}
-              <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 text-gold" aria-hidden="true" />
-                <a
-                  href={`tel:${company.team.mahmoud.phone}`}
-                  className="text-white/90 hover:text-gold"
-                >
-                  {company.team.mahmoud.phoneDisplay}
-                </a>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Globe className="h-4 w-4 text-gold" aria-hidden="true" />
-                <span className="text-white/90">reescaelnagargroup.com</span>
-              </li>
-            </ul>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>

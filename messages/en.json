@@ -20,7 +20,12 @@
     "moreDetails": "More Details",
     "contactWhatsapp": "Contact via WhatsApp",
     "contactEmail": "Send Email Inquiry",
-    "photoPending": "Product photograph pending"
+    "photoPending": "Product photograph pending",
+    "close": "Close",
+    "enlargeImage": "Enlarge image",
+    "clickToEnlarge": "Click to enlarge",
+    "previousImage": "Previous image",
+    "nextImage": "Next image"
   },
   "comingSoon": {
     "eyebrow": "COMING SOON",
@@ -309,43 +314,43 @@
     "products": {
       "wheat": {
         "name": "Wheat",
-        "caption": "Wheat · Grain"
+        "desc": "We can supply all kinds of wheat from all origins, according to our global database and trusted partners."
       },
       "rice": {
         "name": "Rice",
-        "caption": "Rice · Grain"
+        "desc": "We can supply all kinds of rice from all origins, according to our global database and trusted partners."
       },
       "corn": {
         "name": "Corn",
-        "caption": "Corn · Grain"
+        "desc": "We can supply all kinds of corn from all origins, according to our global database and trusted partners."
       },
       "freshProduce": {
         "name": "Fresh Produce",
-        "caption": "Fresh Fruits & Vegetables"
+        "desc": "We can supply all kinds of fresh produce, vegetables and fruits from all origins, according to our global database and trusted partners."
       },
       "frozenProduce": {
         "name": "Frozen Produce",
-        "caption": "Frozen Fruits & Vegetables"
+        "desc": "We can supply all kinds of frozen fruits and vegetables from all origins, according to our global database and trusted partners."
       },
       "cookingOils": {
         "name": "Cooking Oils",
-        "caption": "Cooking Oils"
+        "desc": "We can supply all kinds of cooking oil from all origins, according to our global database and trusted partners."
       },
       "iron": {
-        "name": "raw iron& metals and scraps",
-        "caption": "raw iron& metals and scraps"
+        "name": "Raw Iron, Metals and Scrap",
+        "desc": "We can supply raw iron and all kinds of metals and scrap, according to our global database and trusted partners."
       },
       "chemicals": {
-        "name": "Chemicals",
-        "caption": "Chemicals"
+        "name": "Chemicals (Industrial & Home)",
+        "desc": "We can supply all kinds of chemicals for factories and industries, plus home chemicals and detergents, according to our global database and trusted partners."
       },
       "fabrics": {
-        "name": "Raw Fabrics",
-        "caption": "Raw Fabrics"
+        "name": "Raw Fabrics and Textiles",
+        "desc": "We can supply all kinds of fabrics and textiles from all origins, according to our global database and trusted partners."
       },
       "clothes": {
         "name": "Ready-made Clothes",
-        "caption": "Ready-made Clothes"
+        "desc": "We can supply all kinds of ready-made clothes and up-to-date modern fashions and designs, according to our global database and trusted partners."
       }
     }
   },

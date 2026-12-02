@@ -2,33 +2,31 @@
 
 import { useEffect, useRef, useCallback } from "react";
 import { X, MessageCircle, Mail } from "lucide-react";
-import Image from "next/image";
+import { ProductGallery } from "@/components/ui/ProductGallery";
 import { company } from "@/lib/data/company";
-import type { WoodProduct } from "@/lib/data/wood-products";
+import { Link } from "@/i18n/routing";
 
 type Props = {
-  product: WoodProduct | null;
+  product: { image?: string; gallery?: string[] } | null;
   translations: {
     name: string;
     desc: string;
-    app1: string;
-    app2: string;
-    discuss: string;
   } | null;
-  typicalLabel: string;
   whatsappLabel: string;
   emailLabel: string;
   photoPendingLabel: string;
+  /** page the email button opens; omitted = scroll to the #inquiry form */
+  emailHref?: string;
   onClose: () => void;
 };
 
 export function ProductModal({
   product,
   translations,
-  typicalLabel,
   whatsappLabel,
   emailLabel,
   photoPendingLabel,
+  emailHref,
   onClose,
 }: Props) {
   const overlayRef = useRef<HTMLDivElement>(null);
@@ -108,6 +106,9 @@ export function ProductModal({
 
   if (!product || !translations) return null;
 
+  const emailClass =
+    "inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-gold px-5 py-3 text-sm font-semibold text-charcoal transition hover:brightness-110";
+
   const whatsappNumber = company.primaryWhatsapp.replace(/\+/g, "");
   const whatsappMessage = encodeURIComponent(
     `Hello, I'm interested in ${translations.name}. Could you provide more details?`,
@@ -125,7 +126,7 @@ export function ProductModal({
       aria-modal="true"
       aria-label={translations.name}
     >
-      <div className="relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl md:flex-row">
+      <div className="relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
         {/* Close button */}
         <button
           ref={closeRef}
@@ -136,70 +137,55 @@ export function ProductModal({
           <X className="h-5 w-5" />
         </button>
 
-        {/* Image */}
-        <div className="relative h-56 shrink-0 bg-cream md:h-auto md:w-2/5">
+        {/* Photos + content scroll together on short screens */}
+        <div className="overflow-y-auto">
           {product.image ? (
-            <Image
-              src={product.image}
+            <ProductGallery
+              images={[product.image, ...(product.gallery ?? [])]}
               alt={translations.name}
-              fill
-              sizes="(max-width: 768px) 100vw, 40vw"
-              className="object-contain p-4"
             />
           ) : (
-            <div className="flex h-full items-center justify-center bg-taupe p-4 text-center text-sm text-earth">
+            <div className="flex h-60 items-center justify-center bg-taupe p-4 text-center text-sm text-earth">
               {photoPendingLabel}
             </div>
           )}
-        </div>
 
-        {/* Content */}
-        <div className="flex-1 overflow-y-auto p-6 md:p-8">
-          <h2
-            className="text-2xl font-bold text-charcoal md:text-3xl"
-            style={{ fontFamily: "'Playfair Display', serif" }}
-          >
-            {translations.name}
-          </h2>
-
-          <p className="mt-3 text-base leading-relaxed text-earth">
-            {translations.desc}
-          </p>
-
-          <div className="mt-6">
-            <h3 className="text-xs font-bold uppercase tracking-[2px] text-gold">
-              {typicalLabel}
-            </h3>
-            <ul className="mt-3 space-y-2">
-              <li className="flex items-start gap-2 text-sm text-charcoal">
-                <span className="mt-1.5 block h-1.5 w-1.5 shrink-0 rounded-full bg-forest" />
-                {translations.app1}
-              </li>
-              <li className="flex items-start gap-2 text-sm text-charcoal">
-                <span className="mt-1.5 block h-1.5 w-1.5 shrink-0 rounded-full bg-forest" />
-                {translations.app2}
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact Buttons */}
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#25D366] px-5 py-3 text-sm font-semibold text-white transition hover:brightness-110"
+          {/* Content */}
+          <div className="p-6 md:p-8">
+            <h2
+              className="text-2xl font-bold text-charcoal md:text-3xl"
+              style={{ fontFamily: "'Playfair Display', serif" }}
             >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              {whatsappLabel}
-            </a>
-            <button
-              onClick={handleEmailClick}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-gold px-5 py-3 text-sm font-semibold text-charcoal transition hover:brightness-110"
-            >
-              <Mail className="h-4 w-4" aria-hidden="true" />
-              {emailLabel}
-            </button>
+              {translations.name}
+            </h2>
+
+            <p className="mt-3 text-base leading-relaxed text-earth">
+              {translations.desc}
+            </p>
+
+            {/* Contact Buttons */}
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#25D366] px-5 py-3 text-sm font-semibold text-white transition hover:brightness-110"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                {whatsappLabel}
+              </a>
+              {emailHref ? (
+                <Link href={emailHref} className={emailClass}>
+                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  {emailLabel}
+                </Link>
+              ) : (
+                <button onClick={handleEmailClick} className={emailClass}>
+                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  {emailLabel}
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>

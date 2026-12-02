@@ -33,8 +33,8 @@ export const company = {
   },
 
   // Primary WhatsApp destination (floating button + general CTAs)
-  // Default: Mahmoud Elnagar (General Manager).
-  primaryWhatsapp: "+201006391550",
+  // Default: Farid Abdo (Sales Manager).
+  primaryWhatsapp: "+201150089957",
 
   // Social media — currently hidden across the site.
   // Fill with real URLs and the Footer will render them automatically.

@@ -10,6 +10,8 @@ export type WoodProduct = {
   descKey: string;
   /** omitted while the product photograph is pending */
   image?: string;
+  /** more photos, shown after `image` in the details gallery */
+  gallery?: string[];
   applications: [string, string]; // i18n keys
   discussKey: string; // i18n key for the "discuss" text
 };
