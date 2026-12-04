@@ -57,7 +57,7 @@ export function CatalogCard({
         >
           {name}
         </h3>
-        <p className="mt-1 text-sm leading-relaxed text-earth">{desc}</p>
+        {desc && <p className="mt-1 text-sm leading-relaxed text-earth">{desc}</p>}
 
         <div className="mt-auto pt-4">
           <button

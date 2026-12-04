@@ -49,7 +49,7 @@ export function TeamCard({
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-gold"
         >
           <Phone className="h-4 w-4" aria-hidden="true" />
-          {member.phone}
+          <span dir="ltr">{member.phone}</span>
         </a>
       </div>
     </article>

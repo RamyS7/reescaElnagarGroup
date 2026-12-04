@@ -163,9 +163,11 @@ export function ProductModal({
               {translations.name}
             </h2>
 
-            <p className="mt-3 text-base leading-relaxed text-earth">
-              {translations.desc}
-            </p>
+            {translations.desc && (
+              <p className="mt-3 text-base leading-relaxed text-earth">
+                {translations.desc}
+              </p>
+            )}
 
             {/* Contact Buttons */}
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">

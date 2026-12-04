@@ -19,7 +19,7 @@ export function WoodProductsGrid() {
 
   const getTranslations = (p: WoodProduct) => ({
     name: t(p.nameKey),
-    desc: t(p.descKey),
+    desc: p.descKey ? t(p.descKey) : "",
   });
 
   return (
@@ -36,6 +36,7 @@ export function WoodProductsGrid() {
                 name={tr.name}
                 desc={tr.desc}
                 image={product.image}
+                imageFit="cover"
                 detailsLabel={tCommon("moreDetails")}
                 photoPendingLabel={tCommon("photoPending")}
                 onDetails={() => setSelected(product)}
@@ -51,6 +52,8 @@ export function WoodProductsGrid() {
         whatsappLabel={tCommon("contactWhatsapp")}
         emailLabel={tCommon("contactEmail")}
         photoPendingLabel={tCommon("photoPending")}
+        emailHref="/contact"
+        zoomable
         onClose={() => setSelected(null)}
       />
     </section>

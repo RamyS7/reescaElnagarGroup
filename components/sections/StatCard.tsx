@@ -16,7 +16,7 @@ export function StatCard({
   return (
     <div className={cn("text-center", className)}>
       <div className="font-bold leading-none text-gold text-5xl md:text-stat">
-        {value}
+        <span dir="ltr">{value}</span>
       </div>
       <div className="mt-2 text-xs font-semibold uppercase tracking-[1.5px] text-earth md:text-[13px]">
         {label}

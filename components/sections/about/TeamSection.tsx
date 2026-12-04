@@ -44,7 +44,7 @@ export function AboutTeamSection() {
 
               <h3 className="text-xl font-bold text-charcoal">{data.name}</h3>
               <p className="mt-1 text-sm font-medium text-gold">{t(roleKey)}</p>
-              <p className="mt-2 text-sm text-earth">{data.phoneDisplay}</p>
+              <p className="mt-2 text-sm text-earth"><span dir="ltr">{data.phoneDisplay}</span></p>
 
               <div className="mt-5 flex justify-center gap-3">
                 <a

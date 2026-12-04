@@ -129,7 +129,7 @@ export function Footer() {
                   href={`tel:${company.team.mahmoud.phone}`}
                   className="text-white/75 hover:text-gold"
                 >
-                  {company.team.mahmoud.phoneDisplay}
+                  <span dir="ltr">{company.team.mahmoud.phoneDisplay}</span>
                 </a>
               </li>
               <li className="flex items-center gap-2">
@@ -138,7 +138,7 @@ export function Footer() {
                   href={`tel:${company.team.farid.phone}`}
                   className="text-white/75 hover:text-gold"
                 >
-                  {company.team.farid.phoneDisplay}
+                  <span dir="ltr">{company.team.farid.phoneDisplay}</span>
                 </a>
               </li>
               {[company.emails.management, company.emails.sales, company.emails.info].map(

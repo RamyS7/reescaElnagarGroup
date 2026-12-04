@@ -133,7 +133,7 @@ export default function ContactPage() {
                   <li key={member.phone} className="flex items-center gap-2.5">
                     <Phone className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
                     <a href={`tel:${member.phone}`} className="text-white/90 hover:text-gold">
-                      {member.phoneDisplay}
+                      <span dir="ltr">{member.phoneDisplay}</span>
                     </a>
                   </li>
                 ))}

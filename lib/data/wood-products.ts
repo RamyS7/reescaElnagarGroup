@@ -7,7 +7,8 @@
 export type WoodProduct = {
   slug: string;
   nameKey: string;
-  descKey: string;
+  /** omitted when the product shows photos only, without a description */
+  descKey?: string;
   /** omitted while the product photograph is pending */
   image?: string;
   /** more photos, shown after `image` in the details gallery */
@@ -22,6 +23,11 @@ export const woodProducts: WoodProduct[] = [
     nameKey: "products.panels.name",
     descKey: "products.panels.desc",
     image: "/images/products/panels.webp",
+    gallery: [
+      "/images/products/panels-2.webp",
+      "/images/products/panels-3.webp",
+      "/images/products/panels-4.webp",
+    ],
     applications: [
       "products.panels.app1",
       "products.panels.app2",
@@ -31,8 +37,14 @@ export const woodProducts: WoodProduct[] = [
   {
     slug: "birchPlywood",
     nameKey: "products.birchPlywood.name",
-    descKey: "products.birchPlywood.desc",
     image: "/images/products/birch-plywood.webp",
+    gallery: [
+      "/images/products/birch-plywood-2.webp",
+      "/images/products/birch-plywood-3.webp",
+      "/images/products/birch-plywood-4.webp",
+      "/images/products/birch-plywood-5.webp",
+      "/images/products/birch-plywood-6.webp",
+    ],
     applications: [
       "products.birchPlywood.app1",
       "products.birchPlywood.app2",
@@ -44,6 +56,14 @@ export const woodProducts: WoodProduct[] = [
     nameKey: "products.hardwood.name",
     descKey: "products.hardwood.desc",
     image: "/images/products/hardwood.webp",
+    gallery: [
+      "/images/products/hardwood-2.webp",
+      "/images/products/hardwood-3.webp",
+      "/images/products/hardwood-4.webp",
+      "/images/products/hardwood-5.webp",
+      "/images/products/hardwood-6.webp",
+      "/images/products/hardwood-7.webp",
+    ],
     applications: [
       "products.hardwood.app1",
       "products.hardwood.app2",
@@ -55,6 +75,11 @@ export const woodProducts: WoodProduct[] = [
     nameKey: "products.softwood.name",
     descKey: "products.softwood.desc",
     image: "/images/products/softwood.webp",
+    gallery: [
+      "/images/products/softwood-2.webp",
+      "/images/products/softwood-3.webp",
+      "/images/products/softwood-4.webp",
+    ],
     applications: [
       "products.softwood.app1",
       "products.softwood.app2",
@@ -66,6 +91,11 @@ export const woodProducts: WoodProduct[] = [
     nameKey: "products.veneer.name",
     descKey: "products.veneer.desc",
     image: "/images/products/veneer.webp",
+    gallery: [
+      "/images/products/veneer-2.webp",
+      "/images/products/veneer-3.webp",
+      "/images/products/veneer-4.webp",
+    ],
     applications: [
       "products.veneer.app1",
       "products.veneer.app2",
@@ -75,8 +105,12 @@ export const woodProducts: WoodProduct[] = [
   {
     slug: "birchVeneer",
     nameKey: "products.birchVeneer.name",
-    descKey: "products.birchVeneer.desc",
     image: "/images/products/birch-veneer.webp",
+    gallery: [
+      "/images/products/birch-veneer-2.webp",
+      "/images/products/birch-veneer-3.webp",
+      "/images/products/birch-veneer-4.webp",
+    ],
     applications: [
       "products.birchVeneer.app1",
       "products.birchVeneer.app2",
@@ -86,8 +120,11 @@ export const woodProducts: WoodProduct[] = [
   {
     slug: "mdf",
     nameKey: "products.mdf.name",
-    descKey: "products.mdf.desc",
     image: "/images/products/mdf.webp",
+    gallery: [
+      "/images/products/mdf-2.webp",
+      "/images/products/mdf-3.webp",
+    ],
     applications: [
       "products.mdf.app1",
       "products.mdf.app2",
@@ -97,8 +134,11 @@ export const woodProducts: WoodProduct[] = [
   {
     slug: "blockboard",
     nameKey: "products.blockboard.name",
-    descKey: "products.blockboard.desc",
     image: "/images/products/blockboard.webp",
+    gallery: [
+      "/images/products/blockboard-2.webp",
+      "/images/products/blockboard-3.webp",
+    ],
     applications: [
       "products.blockboard.app1",
       "products.blockboard.app2",
@@ -108,8 +148,11 @@ export const woodProducts: WoodProduct[] = [
   {
     slug: "osb",
     nameKey: "products.osb.name",
-    descKey: "products.osb.desc",
     image: "/images/products/osb.webp",
+    gallery: [
+      "/images/products/osb-2.webp",
+      "/images/products/osb-3.webp",
+    ],
     applications: [
       "products.osb.app1",
       "products.osb.app2",
@@ -119,8 +162,11 @@ export const woodProducts: WoodProduct[] = [
   {
     slug: "birchLogs",
     nameKey: "products.birchLogs.name",
-    descKey: "products.birchLogs.desc",
     image: "/images/products/birch-logs.webp",
+    gallery: [
+      "/images/products/birch-logs-2.webp",
+      "/images/products/birch-logs-3.webp",
+    ],
     applications: [
       "products.birchLogs.app1",
       "products.birchLogs.app2",
